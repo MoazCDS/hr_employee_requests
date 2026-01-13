@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="hr_employee_requests"
+        name="Employee Requests"
+        parent="hr.menu_hr_root"
+        sequence="5"/>
+</odoo>

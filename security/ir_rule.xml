@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <data>
+            <!-- Requests -->
+            <record id="ir_rule_hr_user_requests" model="ir.rule">
+                <field name="name">ir_rule_hr_user_requests</field>
+                <field name="model_id" ref="cds_hr_employee_request.model_hr_employee_request"/>
+                <field name="domain_force">[('employee_id.user_id','=',user.id)]</field>
+                <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+                <field name="perm_read" eval="True"/>
+                <field name="perm_write" eval="True"/>
+                <field name="perm_create" eval="True"/>
+                <field name="perm_unlink" eval="True"/>
+            </record>
+            <record id="ir_rule_hr_manager_requests" model="ir.rule">
+                <field name="name">ir_rule_hr_manager_requests</field>
+                <field name="model_id" ref="cds_hr_employee_request.model_hr_employee_request"/>
+                <field name="domain_force">[]</field>
+                <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]"/>
+                <field name="perm_create" eval="True"/>
+                <field name="perm_unlink" eval="True"/>
+                <field name="perm_write" eval="True"/>
+                <field name="perm_read" eval="True"/>
+            </record>
+
+            <!-- Request Types -->
+            <record id="ir_rule_hr_user_request_types" model="ir.rule">
+                <field name="name">ir_rule_hr_user_request_types</field>
+                <field name="model_id" ref="cds_hr_employee_request.model_hr_employee_request_type"/>
+                <field name="domain_force">[]</field>
+                <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+                <field name="perm_read" eval="True"/>
+                <field name="perm_write" eval="False"/>
+                <field name="perm_create" eval="False"/>
+                <field name="perm_unlink" eval="False"/>
+            </record>
+            <record id="ir_rule_hr_manager_request_types" model="ir.rule">
+                <field name="name">ir_rule_hr_manager_request_types</field>
+                <field name="model_id" ref="cds_hr_employee_request.model_hr_employee_request_type"/>
+                <field name="domain_force">[]</field>
+                <field name="groups" eval="[(4, ref('hr.group_hr_manager'))]"/>
+                <field name="perm_create" eval="True"/>
+                <field name="perm_unlink" eval="True"/>
+                <field name="perm_write" eval="True"/>
+                <field name="perm_read" eval="True"/>
+            </record>
+        </data>
+    </data>
+</odoo>

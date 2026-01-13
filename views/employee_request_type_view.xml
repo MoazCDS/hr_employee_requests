@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="hr_employee_requests_type_view_list" model="ir.ui.view">
+            <field name="name">hr.employee.requests.type.view.list</field>
+            <field name="model">hr.employee.request.type</field>
+            <field name="arch" type="xml">
+                <list multi_edit="1" create="1" string="Employee Request Type">
+                    <field name="name"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="hr_employee_request_type_action" model="ir.actions.act_window">
+            <field name="name">HR Employee Request Types</field>
+            <field name="res_model">hr.employee.request.type</field>
+            <field name="view_mode">list</field>
+        </record>
+
+        <menuitem
+            id="hr_employee_request_type_menu_item"
+            name="Request Types"
+            parent="hr_employee_requests"
+            action="hr_employee_request_type_action"/>
+    </data>
+</odoo>

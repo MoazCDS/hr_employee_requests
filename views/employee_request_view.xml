@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="hr_employee_requests_view_list" model="ir.ui.view">
+            <field name="name">hr.employee.requests.view.list</field>
+            <field name="model">hr.employee.request</field>
+            <field name="arch" type="xml">
+                <list string="Employee Request">
+                    <field name="employee_id"/>
+                    <field name="title"/>
+                    <field name="request_type_id"/>
+                    <field name="priority"/>
+                    <field name="state"/>
+                    <field name="request_date"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="hr_employee_requests_view_form" model="ir.ui.view">
+            <field name="name">hr.employee.requests.view.form</field>
+            <field name="model">hr.employee.request</field>
+            <field name="arch" type="xml">
+                <form string="Employee Request">
+                    <header>
+                        <button name="change_state" type="object" string="Review" class="oe_highlight"
+                            context="{'state': 'reviewing'}" invisible="state != 'draft'"
+                            groups="hr.group_hr_manager"/>
+                        <button name="change_state" type="object" string="Approve" class="oe_highlight"
+                            context="{'state': 'approved'}" invisible="state != 'reviewing'"
+                            groups="hr.group_hr_manager"/>
+                        <button name="change_state" type="object" string="Set To Done" class="oe_highlight"
+                            context="{'state': 'done'}" invisible="state != 'approved'"
+                            groups="hr.group_hr_manager"/>
+                        <button name="change_state" type="object" string="Reject" class="oe_highlight"
+                            context="{'state': 'rejected'}" invisible="state == 'rejected'"/>
+                        <field name="state" widget="statusbar"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="title"/>
+                                <h1>
+                                    <field name="title" readonly="state != 'draft'"/>
+                                </h1>
+                        </div>
+
+                        <group>
+                            <group>
+                                <field name="employee_id" readonly="state != 'draft'"/>
+                                <field name="priority" readonly="state != 'draft'"/>
+                                <field name="done_date"/>
+                            </group>
+
+                            <group>
+                                <field name="request_about" readonly="state != 'draft'"/>
+                                <field name="request_date" readonly="state != 'draft'"/>
+                                <field name="request_type_id" readonly="state != 'draft'"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Description" name="descrition">
+                                <field name="description" readonly="state != 'draft'"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="hr_employee_request_action" model="ir.actions.act_window">
+            <field name="name">HR Employee Request</field>
+            <field name="res_model">hr.employee.request</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <menuitem
+            id="hr_employee_request_menu_item"
+            name="Requests"
+            parent="hr_employee_requests"
+            action="hr_employee_request_action"/>
+    </data>
+</odoo>
